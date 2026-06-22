@@ -6,13 +6,6 @@
   xmlns:mailappor="http://schemas.microsoft.com/office/mailappversionoverrides/1.0"
   xsi:type="MailApp">
 
-  <!--
-    LOCAL DEV:   Frontend runs on https://localhost:5173  (Vite + HTTPS)
-                 BFF runs on      http://localhost:3000   (Express)
-    PRODUCTION:  Replace https://localhost:5173 with your hosted URL
-                 e.g. https://salescloudinsights.azurewebsites.net
-  -->
-
   <Id>a3f7c820-4e1b-4d2a-9c3f-8b6d1e0f2a47</Id>
   <Version>3.1.0.0</Version>
   <ProviderName>Abra IT</ProviderName>
@@ -21,15 +14,12 @@
   <DisplayName DefaultValue="Opportunities / Projects"/>
   <Description DefaultValue="Save Outlook emails to SAP Sales Cloud V2 opportunities and projects."/>
 
-  <IconUrl DefaultValue="https://localhost:5173/assets/icon-32.png"/>
-  <HighResolutionIconUrl DefaultValue="https://localhost:5173/assets/icon-80.png"/>
-  <SupportUrl DefaultValue="https://localhost:5173"/>
+  <IconUrl DefaultValue="https://outlook-sap-addin-1.onrender.com/assets/icon-32.png"/>
+  <HighResolutionIconUrl DefaultValue="https://outlook-sap-addin-1.onrender.com/assets/icon-80.png"/>
+  <SupportUrl DefaultValue="https://outlook-sap-addin-1.onrender.com"/>
 
   <AppDomains>
-    <AppDomain>https://localhost:5173</AppDomain>
-    <!-- PRODUCTION: add your hosted domain here
-    <AppDomain>https://salescloudinsights.azurewebsites.net</AppDomain>
-    -->
+    <AppDomain>https://outlook-sap-addin-1.onrender.com</AppDomain>
   </AppDomains>
 
   <Hosts>
@@ -46,7 +36,7 @@
   <FormSettings>
     <Form xsi:type="ItemRead">
       <DesktopSettings>
-        <SourceLocation DefaultValue="https://localhost:5173/"/>
+        <SourceLocation DefaultValue="https://outlook-sap-addin-1.onrender.com/"/>
         <RequestedHeight>450</RequestedHeight>
       </DesktopSettings>
     </Form>
@@ -110,17 +100,13 @@
 
     <Resources>
       <bt:Images>
-        <bt:Image id="Icon.16x16" DefaultValue="https://localhost:5173/assets/icon-16.png"/>
-        <bt:Image id="Icon.32x32" DefaultValue="https://localhost:5173/assets/icon-32.png"/>
-        <bt:Image id="Icon.80x80" DefaultValue="https://localhost:5173/assets/icon-80.png"/>
+        <bt:Image id="Icon.16x16" DefaultValue="https://outlook-sap-addin-1.onrender.com/assets/icon-16.png"/>
+        <bt:Image id="Icon.32x32" DefaultValue="https://outlook-sap-addin-1.onrender.com/assets/icon-32.png"/>
+        <bt:Image id="Icon.80x80" DefaultValue="https://outlook-sap-addin-1.onrender.com/assets/icon-80.png"/>
       </bt:Images>
 
       <bt:Urls>
-        <bt:Url id="Taskpane.Url" DefaultValue="https://localhost:5173/"/>
-        <!--
-          PRODUCTION:
-          <bt:Url id="Taskpane.Url" DefaultValue="https://salescloudinsights.azurewebsites.net/"/>
-        -->
+        <bt:Url id="Taskpane.Url" DefaultValue="https://outlook-sap-addin-1.onrender.com/"/>
       </bt:Urls>
 
       <bt:ShortStrings>
