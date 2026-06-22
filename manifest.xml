@@ -66,11 +66,6 @@
             <OfficeTab id="TabDefault">
               <Group id="OpportunitiesGroup">
                 <Label resid="GroupLabel"/>
-                <Icon>
-                  <bt:Image size="16" resid="Icon.16x16"/>
-                  <bt:Image size="32" resid="Icon.32x32"/>
-                  <bt:Image size="80" resid="Icon.80x80"/>
-                </Icon>
 
                 <Control xsi:type="Button" id="OpenTaskpaneBtn">
                   <Label resid="TaskpaneButton.Label"/>
@@ -84,9 +79,7 @@
                     <bt:Image size="80" resid="Icon.80x80"/>
                   </Icon>
                   <Action xsi:type="ShowTaskpane">
-                    <TaskpaneId>OpportunitiesTaskpane</TaskpaneId>
                     <SourceLocation resid="Taskpane.Url"/>
-                    <SupportsPinning>true</SupportsPinning>
                   </Action>
                 </Control>
 
