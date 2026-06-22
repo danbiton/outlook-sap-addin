@@ -1,0 +1,7 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(powershell -Command \"Import-Certificate -FilePath 'C:\\\\Users\\\\Daniel.Biton\\\\AppData\\\\Local\\\\mkcert\\\\rootCA.pem' -CertStoreLocation 'Cert:\\\\LocalMachine\\\\Root'\")"
+    ]
+  }
+}
