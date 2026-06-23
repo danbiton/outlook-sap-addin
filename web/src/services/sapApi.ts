@@ -15,7 +15,7 @@ export async function fetchOpportunities(
   search      = '',
   salesCycleId = ''
 ): Promise<Opportunity[]> {
-  const res = await api.get<Opportunity[]>('/opportunities', {
+  const res = await api.get<Opportunity[]>('/api/opportunities', {
     params: { search, salesCycleId },
   })
   return res.data
@@ -27,6 +27,6 @@ export async function saveEmail(payload: {
   oppDisplayId: string
   oppName:      string
 }): Promise<{ emailId: string }> {
-  const res = await api.post<{ emailId: string }>('/save-email', payload)
+  const res = await api.post<{ emailId: string }>('/api/save-email', payload)
   return res.data
 }
