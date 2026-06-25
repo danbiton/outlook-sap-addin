@@ -10,6 +10,8 @@ export async function saveEmailController(req: Request, res: Response) {
     const result = await saveEmailToSAP(emailData, oppId, oppDisplayId, oppName)
     res.json(result)
   } catch (err: any) {
-    res.status(500).json({ error: err.message })
+    const detail = err.response?.data ?? err.message
+    console.error('[saveEmail] SAP error:', JSON.stringify(detail))
+    res.status(500).json({ error: err.message, detail })
   }
 }
