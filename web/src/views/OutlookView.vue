@@ -24,6 +24,14 @@
       />
     </v-dialog>
 
+    <!-- Add contact dialog -->
+    <AddContactDialog
+      v-if="selected"
+      v-model="showAddContact"
+      :opp-id="selected.id"
+      :account-id="selected.accountId"
+    />
+
     <v-main>
       <v-container fluid class="pa-2">
 
@@ -90,18 +98,30 @@
       </v-container>
     </v-main>
 
-    <!-- Save button -->
+    <!-- Footer buttons -->
     <v-footer app class="pa-2">
-      <v-btn
-        color="primary"
-        block
-        :disabled="!selected || saving"
-        :loading="saving"
-        prepend-icon="mdi-email-arrow-right"
-        @click="saveEmail"
-      >
-        {{ $t('save') }}
-      </v-btn>
+      <div class="d-flex flex-column gap-2 w-100">
+        <v-btn
+          color="primary"
+          block
+          :disabled="!selected || saving"
+          :loading="saving"
+          prepend-icon="mdi-email-arrow-right"
+          @click="saveEmail"
+        >
+          {{ $t('save') }}
+        </v-btn>
+        <v-btn
+          color="secondary"
+          block
+          variant="outlined"
+          :disabled="!selected"
+          prepend-icon="mdi-account-plus"
+          @click="showAddContact = true"
+        >
+          הוסף איש קשר
+        </v-btn>
+      </div>
     </v-footer>
   </div>
 </template>
@@ -110,6 +130,7 @@
 import { ref, computed, onMounted } from 'vue'
 import { useI18n } from 'vue-i18n'
 import SettingsPanel from '../components/SettingsPanel.vue'
+import AddContactDialog from '../components/AddContactDialog.vue'
 import { fetchOpportunities, saveEmail as saveEmailApi, type Opportunity } from '../services/sapApi'
 import { readOutlookEmail } from '../services/officeApi'
 
@@ -120,7 +141,8 @@ const search      = ref('')
 const selected    = ref<Opportunity | null>(null)
 const loading     = ref(false)
 const saving      = ref(false)
-const showSettings = ref(false)
+const showSettings    = ref(false)
+const showAddContact  = ref(false)
 const status      = ref<{ type: 'success' | 'error' | 'info'; title: string; detail?: string } | null>(null)
 
 const STORAGE_KEY = 'outlook-addin-settings'

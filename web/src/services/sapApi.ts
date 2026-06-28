@@ -9,6 +9,7 @@ export interface Opportunity {
   displayId: string
   name:      string
   owner:     string
+  accountId: string
 }
 
 export async function fetchOpportunities(
@@ -29,4 +30,49 @@ export async function saveEmail(payload: {
 }): Promise<{ emailId: string }> {
   const res = await api.post<{ emailId: string }>('/api/save-email', payload)
   return res.data
+}
+
+export interface ContactOnOpportunity {
+  id:    string
+  email: string
+  name:  string
+  role:  string
+}
+
+export interface ContactPerson {
+  id:         string
+  displayId:  string
+  familyName: string
+  givenName:  string
+  email:      string
+  accountId:  string
+}
+
+export async function getOpportunityContacts(oppId: string): Promise<ContactOnOpportunity[]> {
+  const res = await api.get<ContactOnOpportunity[]>(`/api/contacts/opportunity/${oppId}`)
+  return res.data
+}
+
+export async function lookupContactByEmail(email: string): Promise<ContactPerson | null> {
+  const res = await api.get<ContactPerson | null>('/api/contacts/lookup', { params: { email } })
+  return res.data
+}
+
+export async function createContact(payload: {
+  familyName:           string
+  givenName:            string
+  phoneFormattedNumber: string
+  eMail:                string
+  accountId:            string
+}): Promise<ContactPerson> {
+  const res = await api.post<ContactPerson>('/api/contacts', payload)
+  return res.data
+}
+
+export async function linkContactToOpportunity(
+  oppId:     string,
+  contactId: string,
+  role:      string
+): Promise<void> {
+  await api.patch(`/api/contacts/opportunity/${oppId}/link`, { contactId, role })
 }

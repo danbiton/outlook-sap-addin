@@ -101,3 +101,35 @@ function emailList(arr: any[]): string[] {
   if (!Array.isArray(arr)) return []
   return arr.map(r => r?.emailAddress ?? '').filter(Boolean)
 }
+
+export interface Recipient {
+  email:       string
+  displayName: string
+}
+
+export function getAllRecipients(): Recipient[] {
+  const item = Office.context.mailbox.item
+  const all: Recipient[] = []
+
+  if (item.from?.emailAddress) {
+    all.push({
+      email:       item.from.emailAddress,
+      displayName: item.from.displayName || item.from.emailAddress,
+    })
+  }
+
+  for (const arr of [item.to, item.cc]) {
+    if (!Array.isArray(arr)) continue
+    for (const r of arr) {
+      if (r?.emailAddress) {
+        all.push({
+          email:       r.emailAddress,
+          displayName: r.displayName || r.emailAddress,
+        })
+      }
+    }
+  }
+
+  // deduplicate by email (case-insensitive)
+  return [...new Map(all.map(r => [r.email.toLowerCase(), r])).values()]
+}

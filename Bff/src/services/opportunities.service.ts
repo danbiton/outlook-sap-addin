@@ -5,6 +5,7 @@ export interface Opportunity {
   displayId: string
   name:      string
   owner:     string
+  accountId: string
 }
 
 function oppName(o: any)      { return o.name ?? o.Name ?? o.subject ?? '(Unnamed)' }
@@ -20,7 +21,7 @@ function oppOwner(o: any): string {
 export async function getOpportunities(search: string, salesCycleId: string): Promise<Opportunity[]> {
   const params: Record<string, string> = {
     '$top':    '30',
-    '$select': 'id,displayId,name,OwnerName,ownerName,owner,salesCycleCode',
+    '$select': 'id,displayId,name,OwnerName,ownerName,owner,salesCycleCode,accountId',
     '$orderby': 'name asc',
   }
 
@@ -40,6 +41,7 @@ export async function getOpportunities(search: string, salesCycleId: string): Pr
     displayId: oppDisplayId(o),
     name:      oppName(o),
     owner:     oppOwner(o),
+    accountId: String(o.accountId ?? o.AccountID ?? ''),
   }))
 
   return mapped.sort((a, b) => a.name.localeCompare(b.name, undefined, { sensitivity: 'base' }))
