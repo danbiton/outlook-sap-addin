@@ -31,6 +31,7 @@ export async function lookupContactByEmailController(req: Request, res: Response
 
 export async function createContactController(req: Request, res: Response) {
   const { familyName, givenName, phoneFormattedNumber, eMail, accountId } = req.body
+  console.log("create contact: ", req.body)
   if (!familyName || !givenName || !eMail || !accountId) {
     return res.status(400).json({ error: 'familyName, givenName, eMail and accountId are required' })
   }

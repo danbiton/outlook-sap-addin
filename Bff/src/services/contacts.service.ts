@@ -1,4 +1,5 @@
 import sapClient from '../sapClient'
+import { getOpportunities } from './opportunities.service'
 
 export interface ContactOnOpportunity {
   id:    string
@@ -14,10 +15,11 @@ export async function getOpportunityContacts(oppId: string): Promise<ContactOnOp
   )
 
   const opp = data?.value ?? data
+  console.log("opp: ", getOpportunities)
   const contacts: any[] = opp?.contacts ?? []
-  const daniel = contacts.find((c: any) => c.email === 'Daniel.Biton@abra-it.com')
-  console.log("daniel: ", daniel)
-  // console.log("contacts: ", contacts)
+  // const daniel = contacts.find((c: any) => c.email === 'Daniel.Biton@abra-it.com')
+  // console.log("daniel: ", daniel)
+  console.log("contacts: ", contacts)
 
   return contacts.map((c: any) => ({
     id:    c.partyId            ?? '',
