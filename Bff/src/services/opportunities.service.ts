@@ -1,11 +1,12 @@
 import sapClient from '../sapClient'
 
 export interface Opportunity {
-  id:        string
-  displayId: string
-  name:      string
-  owner:     string
-  accountId: string
+  id:                 string
+  displayId:          string
+  name:               string
+  owner:              string
+  accountId:          string
+  salesOrganisationId: string
 }
 
 function oppName(o: any)      { return o.name ?? o.Name ?? o.subject ?? '(Unnamed)' }
@@ -21,13 +22,17 @@ function oppOwner(o: any): string {
 export async function getOpportunities(search: string, salesCycleId: string): Promise<Opportunity[]> {
   const params: Record<string, string> = {
     '$top': '500',
-    '$select': 'id,displayId,name,OwnerName,ownerName,owner,salesCycleCode,accountId',
+    '$select': 'id,displayId,name,OwnerName,ownerName,owner,salesCycleCode,accountId,salesOrganisation',
     '$orderby': 'name asc',
   }
 
+  const filters: string[] = [
+    `salesOrganisation/id eq '019cf0ed-6fc4-777f-863b-b76385eb8ba1'`,
+  ]
   if (salesCycleId.trim()) {
-    params['$filter'] = `salesCycleCode eq '${salesCycleId.trim()}'`
+    filters.push(`salesCycleCode eq '${salesCycleId.trim()}'`)
   }
+  params['$filter'] = filters.join(' and ')
   if (search.trim()) {
     params['$search'] = search.trim()
   }
@@ -35,16 +40,15 @@ export async function getOpportunities(search: string, salesCycleId: string): Pr
   const { data } = await sapClient.get('/opportunity-service/opportunities', { params })
 
   const items: any[] = data?.value ?? (Array.isArray(data) ? data : [])
-  const test = items.find((o: any) => o.id === '2cc7f054-6f85-11f1-9af0-637b5d624239')
-  console.log("opportunities: ", items)
-  console.log("test: ", test)
-
+  
+ 
   const mapped: Opportunity[] = items.map(o => ({
     id:        oppUUID(o),
     displayId: oppDisplayId(o),
     name:      oppName(o),
     owner:     oppOwner(o),
-    accountId: String(o.account?.id ?? ''),
+    accountId:           String(o.account?.id ?? ''),
+    salesOrganisationId: String(o.salesOrganisation?.id ?? ''),
   }))
 
 

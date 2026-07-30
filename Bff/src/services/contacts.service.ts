@@ -1,6 +1,19 @@
 import sapClient from '../sapClient'
 import { getOpportunities } from './opportunities.service'
 
+export interface RoleOption {
+  code:  string
+  label: string
+}
+
+export async function getContactPartyRoles(): Promise<RoleOption[]> {
+  const { data } = await sapClient.get('/opportunity-service/contactPartyRoles')
+  const items: any[] = data?.value ?? (Array.isArray(data) ? data : [])
+  return items
+    .filter((r: any) => r.isActive)
+    .map((r: any) => ({ code: r.code, label: r.description }))
+}
+
 export interface ContactOnOpportunity {
   id:    string
   email: string
@@ -17,8 +30,7 @@ export async function getOpportunityContacts(oppId: string): Promise<ContactOnOp
   const opp = data?.value ?? data
   console.log("opp: ", getOpportunities)
   const contacts: any[] = opp?.contacts ?? []
-  // const daniel = contacts.find((c: any) => c.email === 'Daniel.Biton@abra-it.com')
-  // console.log("daniel: ", daniel)
+
   console.log("contacts: ", contacts)
 
   return contacts.map((c: any) => ({

@@ -146,7 +146,9 @@ import {
   lookupContactByEmail,
   createContact,
   linkContactToOpportunity,
+  fetchContactRoles,
   type ContactPerson,
+  type RoleOption,
 } from '../services/sapApi'
 
 const props = defineProps<{
@@ -170,23 +172,10 @@ const submitting    = ref(false)
 const errorMsg      = ref('')
 const form          = ref({ givenName: '', familyName: '', phone: '' })
 
-const roleOptions = [
-  { code: 'Z12', label: 'מחתים' },
-  { code: 'Z13', label: 'מפקח' },
-  { code: 'Z14', label: "עו\"ד יזם" },
-  { code: 'Z15', label: 'מנהל תכנון' },
-  { code: 'Z16', label: "עו\"ד משפטי" },
-  { code: 'Z17', label: 'שמאי יזם' },
-  { code: 'Z18', label: 'יועץ ביטוח' },
-  { code: 'Z19', label: 'אדריכל' },
-  { code: 'Z20', label: 'שמאי בעלים' },
-  { code: 'Z21', label: "עו\"ד בעלים" },
-  { code: 'Z22', label: 'יועץ מס' },
-  { code: 'Z23', label: 'מנהל פרויקטים' },
-]
+const roleOptions = ref<RoleOption[]>([])
 
-// Reset state every time the dialog opens
-watch(() => props.modelValue, (val) => {
+// Reset state and fetch roles every time the dialog opens
+watch(() => props.modelValue, async (val) => {
   if (val) {
     screen.value        = 'picker'
     selectedEmail.value = ''
@@ -195,6 +184,7 @@ watch(() => props.modelValue, (val) => {
     errorMsg.value      = ''
     form.value          = { givenName: '', familyName: '', phone: '' }
     recipients.value    = getAllRecipients()
+    roleOptions.value   = await fetchContactRoles()
   }
 })
 

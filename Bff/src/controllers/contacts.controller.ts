@@ -1,5 +1,5 @@
 import { Request, Response } from 'express'
-import { getOpportunityContacts, lookupContactByEmail, createContact, linkContactToOpportunity } from '../services/contacts.service'
+import { getOpportunityContacts, lookupContactByEmail, createContact, linkContactToOpportunity, getContactPartyRoles } from '../services/contacts.service'
 
 export async function getOpportunityContactsController(req: Request, res: Response) {
   const oppId = req.params.id ?? req.params.oppId
@@ -59,6 +59,17 @@ export async function linkContactToOpportunityController(req: Request, res: Resp
   } catch (err: any) {
     const detail = err.response?.data ?? err.message
     console.log('[contacts] linkContactToOpportunity error:', JSON.stringify(detail))
+    res.status(500).json({ error: err.message, detail })
+  }
+}
+
+export async function getContactPartyRolesController(_req: Request, res: Response) {
+  try {
+    const roles = await getContactPartyRoles()
+    res.json(roles)
+  } catch (err: any) {
+    const detail = err.response?.data ?? err.message
+    console.log('[contacts] getContactPartyRoles error:', JSON.stringify(detail))
     res.status(500).json({ error: err.message, detail })
   }
 }

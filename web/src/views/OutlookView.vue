@@ -18,33 +18,18 @@
 
     <!-- Settings panel -->
     <v-dialog v-model="showSettings" max-width="360">
-      <SettingsPanel
-        @cancel="showSettings = false"
-        @saved="onSettingsSaved"
-      />
+      <SettingsPanel @cancel="showSettings = false" @saved="onSettingsSaved" />
     </v-dialog>
 
     <!-- Add contact dialog -->
-    <AddContactDialog
-      v-if="selected"
-      v-model="showAddContact"
-      :opp-id="selected.id"
-      :account-id="selected.accountId"
-    />
+    <AddContactDialog v-if="selected" v-model="showAddContact" :opp-id="selected.id" :account-id="selected.accountId" />
 
     <v-main>
       <v-container fluid class="pa-2">
 
         <!-- Search -->
-        <v-text-field
-          v-model="search"
-          :placeholder="$t('search')"
-          prepend-inner-icon="mdi-magnify"
-          clearable
-          hide-details
-          class="mb-2"
-          @update:model-value="onSearch"
-        />
+        <v-text-field v-model="search" :placeholder="$t('search')" prepend-inner-icon="mdi-magnify" clearable
+          hide-details class="mb-2" @update:model-value="onSearch" />
 
         <!-- Loading -->
         <div v-if="loading" class="text-center py-4">
@@ -58,17 +43,9 @@
         </div>
 
         <!-- Opportunity list -->
-        <v-card
-          v-for="opp in filtered"
-          :key="opp.id"
-          class="mb-2 opp-card"
-          :class="{ 'opp-selected': selected?.id === opp.id }"
-          variant="outlined"
-          rounded="lg"
-          @click="select(opp)"
-          role="button"
-          :aria-selected="selected?.id === opp.id"
-        >
+        <v-card v-for="opp in filtered" :key="opp.id" class="mb-2 opp-card"
+          :class="{ 'opp-selected': selected?.id === opp.id }" variant="outlined" rounded="lg" @click="select(opp)"
+          role="button" :aria-selected="selected?.id === opp.id">
           <v-card-text class="pa-3">
             <div class="d-flex justify-space-between align-start">
               <span class="font-weight-medium text-body-2">{{ opp.name }}</span>
@@ -83,14 +60,8 @@
         </v-card>
 
         <!-- Status banner -->
-        <v-alert
-          v-if="status"
-          :type="status.type"
-          density="compact"
-          class="mt-2 text-caption"
-          closable
-          @click:close="status = null"
-        >
+        <v-alert v-if="status" :type="status.type" density="compact" class="mt-2 text-caption" closable
+          @click:close="status = null">
           <div>{{ status.title }}</div>
           <div v-if="status.detail" class="mt-1 text-caption">{{ status.detail }}</div>
         </v-alert>
@@ -101,24 +72,12 @@
     <!-- Footer buttons -->
     <v-footer app class="pa-2">
       <div class="d-flex flex-column gap-2 w-100">
-        <v-btn
-          color="primary"
-          block
-          :disabled="!selected || saving"
-          :loading="saving"
-          prepend-icon="mdi-email-arrow-right"
-          @click="saveEmail"
-        >
+        <v-btn color="primary" block :disabled="!selected || saving" :loading="saving"
+          prepend-icon="mdi-email-arrow-right" @click="saveEmail">
           {{ $t('save') }}
         </v-btn>
-        <v-btn
-          color="secondary"
-          block
-          variant="outlined"
-          :disabled="!selected"
-          prepend-icon="mdi-account-plus"
-          @click="showAddContact = true"
-        >
+        <v-btn color="secondary" block variant="outlined" :disabled="!selected" prepend-icon="mdi-account-plus"
+          @click="showAddContact = true">
           הוסף איש קשר
         </v-btn>
       </div>
@@ -136,19 +95,23 @@ import { readOutlookEmail } from '../services/officeApi'
 
 const { t } = useI18n()
 
-const opps        = ref<Opportunity[]>([])
-const search      = ref('')
-const selected    = ref<Opportunity | null>(null)
-const loading     = ref(false)
-const saving      = ref(false)
-const showSettings    = ref(false)
-const showAddContact  = ref(false)
-const status      = ref<{ type: 'success' | 'error' | 'info'; title: string; detail?: string } | null>(null)
+const opps = ref<Opportunity[]>([])
+const search = ref('')
+const selected = ref<Opportunity | null>(null)
+const loading = ref(false)
+const saving = ref(false)
+const showSettings = ref(false)
+const showAddContact = ref(false)
+const status = ref<{ type: 'success' | 'error' | 'info'; title: string; detail?: string } | null>(null)
 
 const STORAGE_KEY = 'outlook-addin-settings'
 
 function getSettings() {
-  try { return JSON.parse(localStorage.getItem(STORAGE_KEY) ?? '{}') } catch { return {} }
+  try {
+     return JSON.parse(localStorage.getItem(STORAGE_KEY) ?? '{}') 
+    } catch {
+       return {} 
+      }
 }
 
 const filtered = computed(() => {
@@ -161,9 +124,9 @@ const filtered = computed(() => {
 
 async function load() {
   loading.value = true
-  status.value  = null
+  status.value = null
   try {
-    const settings   = getSettings()
+    const settings = getSettings()
     opps.value = await fetchOpportunities(search.value, settings.salesCycleId ?? '')
   } catch (err: any) {
     status.value = { type: 'error', title: t('saveFailed'), detail: err.message }
@@ -179,19 +142,19 @@ function onSettingsSaved() { showSettings.value = false; load() }
 
 async function saveEmail() {
   if (!selected.value) return
-  saving.value  = true
-  status.value  = { type: 'info', title: t('savingToSap') }
+  saving.value = true
+  status.value = { type: 'info', title: t('savingToSap') }
   try {
     const emailData = await readOutlookEmail()
     const res = await saveEmailApi({
       emailData,
-      oppId:        selected.value.id,
+      oppId: selected.value.id,
       oppDisplayId: selected.value.displayId,
-      oppName:      selected.value.name,
+      oppName: selected.value.name,
     })
-    status.value  = {
-      type:   'success',
-      title:  t('savedSuccess'),
+    status.value = {
+      type: 'success',
+      title: t('savedSuccess'),
       detail: `Email ID: ${res.emailId} | ${selected.value.name}`,
     }
     selected.value = null
@@ -206,7 +169,18 @@ onMounted(() => load())
 </script>
 
 <style scoped>
-.opp-card { cursor: pointer; transition: border-color .15s; }
-.opp-card:hover { border-color: #0070C3 !important; }
-.opp-selected { border-color: #0070C3 !important; border-width: 2px !important; background: #EBF5FE; }
+.opp-card {
+  cursor: pointer;
+  transition: border-color .15s;
+}
+
+.opp-card:hover {
+  border-color: #0070C3 !important;
+}
+
+.opp-selected {
+  border-color: #0070C3 !important;
+  border-width: 2px !important;
+  background: #EBF5FE;
+}
 </style>

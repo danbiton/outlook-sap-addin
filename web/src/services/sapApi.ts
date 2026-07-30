@@ -5,11 +5,12 @@ const api = axios.create({
 })
 
 export interface Opportunity {
-  id:        string
-  displayId: string
-  name:      string
-  owner:     string
-  accountId: string
+  id:                  string
+  displayId:           string
+  name:                string
+  owner:               string
+  accountId:           string
+  salesOrganisationId: string
 }
 
 export async function fetchOpportunities(
@@ -66,6 +67,16 @@ export async function createContact(payload: {
   accountId:            string
 }): Promise<ContactPerson> {
   const res = await api.post<ContactPerson>('/api/contacts', payload)
+  return res.data
+}
+
+export interface RoleOption {
+  code:  string
+  label: string
+}
+
+export async function fetchContactRoles(): Promise<RoleOption[]> {
+  const res = await api.get<RoleOption[]>('/api/contacts/roles')
   return res.data
 }
 
