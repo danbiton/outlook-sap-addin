@@ -27,7 +27,7 @@ export async function getOpportunities(search: string, salesCycleId: string): Pr
   }
 
   const filters: string[] = [
-    `salesOrganisation/id eq '019cf0ed-6fc4-777f-863b-b76385eb8ba1'`,
+    `salesOrganisation/id ne '019ef831-812f-711d-b904-92b3fae7bbba'`,
   ]
   if (salesCycleId.trim()) {
     filters.push(`salesCycleCode eq '${salesCycleId.trim()}'`)
